@@ -148,7 +148,12 @@ else
 		then
 			echo '	location ~ \.php$ {' >> $HOSTPATH
 			echo '		try_files $uri =404;' >> $HOSTPATH
-			echo '		fastcgi_pass unix:/var/run/php/'${PHPV/ /}'-fpm.sock;' >> $HOSTPATH
+			if [ "$NGINXVH_PMAN" == 'dnf -y install' ]
+			then
+				echo '		fastcgi_pass unix:/var/run/php-fpm/www.sock;' >> $HOSTPATH
+			else
+				echo '		fastcgi_pass unix:/var/run/php/'${PHPV/ /}'-fpm.sock;' >> $HOSTPATH
+			fi
 			echo '		fastcgi_index index.php;' >> $HOSTPATH
 			echo '		fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;' >> $HOSTPATH
 			echo '		include fastcgi_params;' >> $HOSTPATH
