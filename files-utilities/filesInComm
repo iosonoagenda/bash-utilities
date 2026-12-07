@@ -1,0 +1,18 @@
+#!/bin/bash
+FIC_HOME="/home/$(whoami)"
+if [[ "$1" == "help" || "$1" == "--help" || "$1" == "-h" ]]
+then
+	echo "How it works:"
+	echo ""
+	echo "Check for files in common between two directories"
+	echo ""
+	echo "1st param is a directory to check"
+	echo "2nd param is a directory to check"
+	echo ""
+	echo "By default:"
+	echo ""
+	echo "1st param is $FIC_HOME/.local/share/applications"
+	echo "2nd param is $FIC_HOME/Desktop"
+else
+	comm -12 <(ls -1 ${2:-"$FIC_HOME/Desktop"} | sort) <(ls -1 ${1:-"$FIC_HOME/.local/share/applications/"} | sort)
+fi

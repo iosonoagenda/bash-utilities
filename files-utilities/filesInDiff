@@ -1,0 +1,26 @@
+#!/bin/bash
+FID_HOME="/home/$(whoami)"
+FID_FIRST=${1:-"$FID_HOME/.local/share/applications/"}
+FID_SECOND=${2:-"$FID_HOME/Desktop/"}
+if [[ "$FID_FIRST" == "help" || "$FID_FIRST" == "--help" || "$FID_FIRST" == "-h" ]]
+then
+	echo "How it works:"
+	echo ""
+	echo "Check for file differences between two directories"
+	echo ""
+	echo "1st param is a directory to check"
+	echo "2nd param is a directory to check"
+	echo ""
+	echo "By default:"
+	echo ""
+	echo "1st param is $FID_HOME/.local/share/applications"
+	echo "2nd param is $FID_HOME/Desktop"
+else
+	echo "$FID_FIRST:"
+	echo ""
+	comm -23 <(ls -1 $FID_FIRST | sort) <(ls -1 $FID_SECOND | sort)
+	echo ""
+	echo "$FID_SECOND:"
+	echo ""
+	comm -13 <(ls -1 $FID_FIRST | sort) <(ls -1 $FID_SECOND | sort)
+fi

@@ -1,0 +1,27 @@
+#!/bin/bash
+MAL_HOME="/home/$(whoami)"
+MAL_ROOT_MOVE_TO=${2:-"$MAL_HOME/.local/share/applications"}
+MAL_ROOT_MOVE_FROM=${3:-"$MAL_HOME/Desktop"}
+MAL_ROOT_LINK_FROM=$MAL_ROOT_MOVE_TO
+MAL_ROOT_LINK_TO=$MAL_ROOT_MOVE_FROM
+if [[ "$1" == "help" || "$1" == "--help" || "$1" == "-h" ]]
+then
+	echo "How it works:"
+	echo ""
+	echo "Move 1st param from 3rd param to 2nd param."
+	echo "Create an hard link in 3rd param pointing to 2nd param + 1st param"
+	echo "In other words, it's used mv and ln."
+	echo ""
+	echo "1st param = file to move"
+	echo "2nd param = root where to move and from link"
+	echo "3rd param = root where from move and to link"
+	echo ""
+	echo "By default:"
+	echo ""
+	echo "1st param is required, no default value provided"
+	echo "2nd param is $MAL_HOME/.local/share/applications"
+	echo "3rd param is $MAL_HOME/Desktop"
+else
+	mv $MAL_ROOT_MOVE_FROM/$1 $MAL_ROOT_MOVE_TO/$1
+	ln $MAL_ROOT_LINK_FROM/$1 $MAL_ROOT_LINK_TO/$1
+fi
